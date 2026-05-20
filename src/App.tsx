@@ -18,6 +18,19 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+// @ts-ignore
+import tacoCarnitasImage from "./assets/images/regenerated_image_1779288329564.jpg";
+// @ts-ignore
+import tacoAlPastorImage from "./assets/images/regenerated_image_1779290342359.jpg";
+// @ts-ignore
+import tacoBistecImage from "./assets/images/regenerated_image_1779290341762.jpg";
+// @ts-ignore
+import tacoLonganizaImage from "./assets/images/regenerated_image_1779288986239.webp";
+// @ts-ignore
+import tortaCarnitasImageLocal from "./assets/images/regenerated_image_1779287653566.jpg";
+// @ts-ignore
+import tortaLonganizaImageLocal from "./assets/images/regenerated_image_1779287654659.jpg";
+
 // --- Constants & Data ---
 
 const COLORS = {
@@ -29,16 +42,16 @@ const COLORS = {
 
 const MENU = {
   tacos: [
-    { id: 1, name: "Carnitas", price: 16, image: "https://images.unsplash.com/photo-1593766788306-2856108429ed?auto=format&fit=crop&q=80&w=600" },
-    { id: 2, name: "Al Pastor", price: 16, image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&q=80&w=600" },
-    { id: 3, name: "Bistec", price: 16, image: "https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&fit=crop&q=80&w=600" },
-    { id: 4, name: "Longaniza", price: 16, image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=600" },
+    { id: 1, name: "Carnitas", price: 16, image: tacoCarnitasImage },
+    { id: 2, name: "Al Pastor", price: 16, image: tacoAlPastorImage },
+    { id: 3, name: "Bistec", price: 16, image: tacoBistecImage },
+    { id: 4, name: "Longaniza", price: 16, image: tacoLonganizaImage },
   ],
   tortas: [
-    { id: 5, name: "Carnitas", price: 35, image: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&q=80&w=600" },
-    { id: 6, name: "Al Pastor", price: 35, image: "https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&q=80&w=600" },
-    { id: 7, name: "Bistec", price: 35, image: "https://images.unsplash.com/photo-1599974597221-8b8327299f05?auto=format&fit=crop&q=80&w=600" },
-    { id: 8, name: "Longaniza", price: 35, image: "https://images.unsplash.com/photo-1549495116-28243166416f?auto=format&fit=crop&q=80&w=600" },
+    { id: 5, name: "Carnitas", price: 35, image: tortaCarnitasImageLocal },
+    { id: 6, name: "Al Pastor", price: 35, image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&q=80&w=600" },
+    { id: 7, name: "Bistec", price: 35, image: "https://images.unsplash.com/photo-1628102476597-831995567a14?auto=format&fit=crop&q=80&w=600" },
+    { id: 8, name: "Longaniza", price: 35, image: tortaLonganizaImageLocal },
   ],
   asados: [
     { id: 9, name: "Pollo Entero", price: 170, desc: "Acompañado de guarniciones", image: "https://images.unsplash.com/photo-1606728035253-49df89693f1b?auto=format&fit=crop&q=80&w=600" },
@@ -193,6 +206,15 @@ export default function App() {
       <section id="menu" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <SectionTitle title="Nuestro Menú" subtitle="Frescura y Sabor Garantizado" />
+
+          {/* Breadcrumbs (Miga de pan) */}
+          <div className="flex justify-center items-center gap-2 mb-6 text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+            <span className="hover:text-primary cursor-pointer transition-colors" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Inicio</span>
+            <span>/</span>
+            <span className="hover:text-primary cursor-pointer transition-colors" onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}>Menú</span>
+            <span>/</span>
+            <span className="text-primary">{activeTab === "tacos" ? "Tacos" : activeTab === "tortas" ? "Tortas" : "Pollo y Parrilladas"}</span>
+          </div>
 
           {/* Tab Selector */}
           <div className="flex justify-center mb-16 gap-4 flex-wrap">
